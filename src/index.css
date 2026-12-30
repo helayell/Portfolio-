@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/alexandria";
+
+@theme {
+  --color-deep: #0b222d; --color-ink: #f1f8f8; --color-sand: #f2d3ab;
+  --font-sans: "Archivo Variable", "Alexandria Variable", system-ui, sans-serif;
+  /* names the shadcn components use */
+  --color-primary: var(--color-sand); --color-primary-foreground: var(--color-deep); --color-muted: #ffffff66; --color-ring: var(--color-sand); --color-border: #ffffff66;
+  --color-popover: #0f303d; --color-popover-foreground: var(--color-ink); --color-accent: #ffffff1f; --color-accent-foreground: #fff; --color-foreground: var(--color-ink);
+}
+@layer base {
+  :root { color-scheme: dark }
+  html { background: #050e16 }
+  body { margin: 0; color: var(--color-ink); font: 18px/1.55 var(--font-sans); overflow-x: clip }
+  a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px } a:hover { color: var(--color-sand) }
+  :focus-visible { outline: 3px solid var(--color-sand); outline-offset: 4px }
+  :root:lang(ar) body { font-family: "Alexandria Variable", system-ui, sans-serif; line-height: 1.75 }
+  h1 { font-size: clamp(46px, 6.6vw, 104px); line-height: .95; font-weight: 750; font-stretch: 115%; letter-spacing: -.025em }
+  h2 { font-size: clamp(33px, 4.1vw, 60px); line-height: 1.02; font-weight: 720; font-stretch: 106%; letter-spacing: -.02em; text-wrap: balance }
+  :lang(ar) h1, :lang(ar) h2 { letter-spacing: 0 !important; font-stretch: normal; line-height: 1.3 }
+}
+@layer components {
+  canvas { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; opacity: 0; transition: opacity .9s }
+  .ready canvas { opacity: 1 }
+  main { position: relative; pointer-events: none }
+  .pin { position: sticky; top: 0; height: 100svh; padding: 90px clamp(20px, 5vw, 72px) 60px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; will-change: opacity }
+  .pin::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; width: 62%; background: linear-gradient(90deg, #07161fd9, #07161f99 55%, #07161f00) }
+  [dir=rtl] .pin::before { background: linear-gradient(-90deg, #07161fd9, #07161f99 55%, #07161f00) }
+  .pin > * { max-width: 480px }
+  .pin a, .pin button, .years { pointer-events: auto }
+  .pin h1 { max-width: none; width: min-content; min-width: 5.6em } .pin h2 { max-width: 580px } .pin .big { max-width: 720px; font-size: clamp(40px, 5.6vw, 84px) }
+  .hero { justify-content: flex-end; padding-bottom: 9vh } .hero::before { opacity: .6 }
+  .warm .pin.now { position: fixed; inset: 0; opacity: .01 }
+  p, dd { text-shadow: 0 0 12px #07161f }
+  .site.loading h1 { font-stretch: 62%; letter-spacing: -.045em } h1 { transition: font-stretch 1.8s cubic-bezier(.16, 1, .3, 1), letter-spacing 1.8s cubic-bezier(.16, 1, .3, 1) }
+  nav { position: fixed; z-index: 3; top: 0; inset-inline-end: 0; padding: 16px clamp(20px, 5vw, 72px); display: flex; gap: 28px } nav a, .menu-button { padding: 10px 0; font-weight: 600; color: #fff; text-decoration: none; text-shadow: 0 1px 8px #07161f; cursor: pointer } .menu-button:hover { color: var(--color-sand) }
+  .menu-button { display: inline-flex; align-items: center; gap: 4px } .menu-button svg { width: 18px; transition: rotate .2s } .menu-button[data-popup-open] svg { rotate: 180deg }
+  
+  .btn { display: inline-block; padding: 12px 22px; background: var(--color-sand); color: var(--color-deep); font-weight: 700; text-decoration: none; text-shadow: none } .btn:hover { background: #fff; color: var(--color-deep) }
+  .more { padding: 8px 0 }
+  .labels span { position: fixed; z-index: 1; left: 0; top: 0; opacity: 0; transition: opacity .35s; padding: 5px 12px; background: var(--color-ink); color: var(--color-deep); font-weight: 700; font-size: 16px; white-space: nowrap; pointer-events: none; will-change: transform }
+  .labels span::after { content: ""; position: absolute; left: 0; top: 100%; width: 2px; height: 34px; background: var(--color-ink) } .labels b { font-variant-numeric: tabular-nums }
+  .year { font-family: "Archivo Variable", sans-serif; display: flex; align-items: baseline; gap: 22px } .year strong { font-size: clamp(80px, 10vw, 156px); line-height: .9; font-stretch: 70%; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums } .year span { font-size: 22px; white-space: nowrap }
+  .scale { width: min(340px, 100%); display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 16px } .scale i { flex: 0 0 100%; height: 8px; margin-bottom: 8px; background: linear-gradient(90deg, #30123b, #4777ef, #1bd0d5, #62fc6b, #d2e935, #fe9b2d, #db3a07, #7a0403) }
+  .note { font-size: 15px; color: #c3d9df }
+  .pin dl { display: grid; gap: 18px } dt { font-weight: 700; font-size: 22px } dd { color: #d5e5e9 }
+  .wait { position: fixed; z-index: 4; inset: auto 0 22px; margin: auto; width: fit-content; padding: 8px 18px; background: var(--color-ink); color: var(--color-deep); font-weight: 700; text-shadow: none }
+  .load { position: fixed; z-index: 4; inset: auto 0 0; padding: 0 clamp(20px, 5vw, 72px) 18px; font-size: 16px; transition: opacity .5s } .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: var(--color-sand); transform: scaleX(0); transform-origin: left; transition: transform .4s }
+  .ready .load, .flat .load { opacity: 0 } .loading .years, .flat .years, .flat .year, .flat .scale, .flat canvas { visibility: hidden }
+
+  .sheet { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; background: #0c2834; outline: 0; transition: transform .55s cubic-bezier(.2, .9, .2, 1), opacity .3s; pointer-events: auto }
+  .sheet[data-starting-style], .sheet[data-ending-style] { transform: translateY(60px); opacity: 0 }
+  .sheet.alone { position: static; min-height: 100svh }
+  .project { max-width: 1120px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 48px) 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px } .project p, .project dd { text-shadow: none }
+  .project h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; font-stretch: 108%; max-width: 15em; text-wrap: balance } .project .intro { font-size: clamp(20px, 2vw, 25px); line-height: 1.5; max-width: 34em }
+  .back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; text-decoration: none }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 48px } .meta dt { font-size: 17px; color: var(--color-sand) } .meta dd { color: var(--color-ink) }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); background: #143d4d } .facts li { padding: 26px 28px } .facts strong { display: block; font-size: clamp(44px, 5vw, 64px); line-height: 1; font-stretch: 82%; font-weight: 800; margin-bottom: 8px }
+  figure { margin: 0; min-width: 0 } figcaption { margin-top: 14px; font-size: 16px; color: #c3d9df } .project img { height: auto }
+  .columns { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 1vw, 14px); align-items: end; text-align: center; font-size: clamp(12px, 1.4vw, 16px); font-variant-numeric: tabular-nums } .columns i { display: block; margin: 6px 0; background: #5fc3c4 }
+  .rows { display: grid; gap: 20px } .rows div { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; font-size: 19px } .bar-fill { grid-column: 1 / -1; height: 14px; background: var(--color-sand) }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 3px; counter-reset: s } .steps li { counter-increment: s; background: #143d4d; padding: 22px; font-weight: 650; font-size: 19px; line-height: 1.35 } .steps li::before { content: counter(s); display: block; font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--color-sand) }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 64px } .parts h2 { font-size: 27px; margin-bottom: 10px } .parts p { max-width: 36em }
+  .next { display: block; padding: 34px 0 0; border-top: 2px solid #2c5a6b; text-decoration: none } .next span { display: block; font-size: 17px; font-weight: 500 } .next strong { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 3vw, 38px); line-height: 1.25 } .next svg { flex: none }
+  .flat { background: linear-gradient(#07161f99, #07161fcc), url(/data/s/shura2026.webp) center / cover fixed } .flat section { height: auto !important } .flat .pin { position: relative; height: auto; min-height: 80svh } .flat .pin::before { display: none }
+}
+.menu { width: auto; min-width: 230px; border-radius: 0; padding: 6px; font-family: inherit } .menu [data-slot=dropdown-menu-item] { min-height: 46px; padding: 8px 16px; border-radius: 0; font-size: 17px; font-weight: 600; white-space: nowrap; cursor: pointer }
+:lang(ar) .project h1, :lang(ar) .next strong { line-height: 1.35 }
+.years-slider [data-slot=slider-control], .years-slider > div { min-height: 44px } .years-slider [data-slot=slider-track] { height: 3px; background: #fff } .years-slider [data-slot=slider-range] { background: var(--color-sand) } .years-slider [data-slot=slider-thumb] { width: 32px; height: 32px; background: var(--color-sand); border: 0; cursor: ew-resize }
+@media (max-width: 760px) {
+  body { font-size: 17px } .pin, .hero { justify-content: flex-end; padding-bottom: 34px; gap: 13px } .pin::before, .hero::before { width: auto; inset: 32% 0 0; opacity: 1; background: linear-gradient(#07161f00, #07161fe6 40%) }
+  nav { left: 0; right: 0; justify-content: flex-end; gap: 16px; font-size: 16px } .wide-only { display: none } h2 { font-size: 31px } .year strong { font-size: 68px } .year { gap: 14px } dl { gap: 9px } dt { font-size: 19px } .note { font-size: 14px }
+}
+@media (prefers-reduced-motion: reduce) { canvas, h1, .bar, .labels span, .sheet { transition: none !important } }
