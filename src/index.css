@@ -73,4 +73,11 @@
   body { font-size: 17px } .pin, .hero { justify-content: flex-end; padding-bottom: 34px; gap: 13px } .pin::before, .hero::before { width: auto; inset: 32% 0 0; opacity: 1; background: linear-gradient(#07161f00, #07161fe6 40%) }
   nav { left: 0; right: 0; justify-content: flex-end; gap: 16px; font-size: 16px } .wide-only { display: none } h2 { font-size: 31px } .year strong { font-size: 68px } .year { gap: 14px } dl { gap: 9px } dt { font-size: 19px } .note { font-size: 14px }
 }
+@media (max-width: 760px) {
+  nav a, .menu-button { white-space: nowrap }
+  :root:lang(ar) nav { gap: 13px; font-size: 14.5px; padding-inline: 16px } :lang(ar) .menu-button { gap: 1px }
+  :lang(ar) .pin { font-size: 15.5px; line-height: 1.62; gap: 10px; padding-bottom: 24px } :lang(ar) .pin h2 { font-size: 26px } :lang(ar) .hero p { font-size: 17px }
+  :lang(ar) .pin .note { font-size: 13px } :lang(ar) .year strong { font-size: 54px }
+  :lang(ar) .pin:not(.hero)::before { inset-block-start: 24%; background: linear-gradient(#07161f00, #07161fe6 26%) }
+}
 @media (prefers-reduced-motion: reduce) { canvas, h1, .bar, .labels span, .sheet { transition: none !important } }
